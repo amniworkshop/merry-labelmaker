@@ -2,13 +2,13 @@
 
 Christmas card address labels without the paid Sheets add-on.
 
-Website: [https://ryedwards.github.io/merry-labelmaker/](https://ryedwards.github.io/merry-labelmaker/)
+Website: [https://amniworkshop.github.io/merry-labelmaker/](https://amniworkshop.github.io/merry-labelmaker/)
 
 This is a **Windows** desktop app. It runs on your PC and opens in its own Edge or Chrome window. Address lists, settings, and generated PDFs stay on your machine.
 
 ## For people who just want to print labels
 
-Beta download: [GitHub Releases](https://github.com/ryedwards/merry-labelmaker/releases)
+Beta download: [GitHub Releases](https://github.com/amniworkshop/merry-labelmaker/releases)
 
 1. Download `MerryLabelmaker-beta.zip` and choose **Extract All**.
 2. Double-click **`MerryLabelmaker.exe`**. If Windows shows a blue warning, choose **More info**, then **Run anyway**.

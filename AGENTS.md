@@ -2,8 +2,8 @@
 
 Windows desktop app for Christmas card address labels. It runs a local Flask server and opens Edge or Chrome. Address lists, settings, and PDFs stay on the user's PC.
 
-Public site: https://ryedwards.github.io/merry-labelmaker/  
-Repo: https://github.com/ryedwards/merry-labelmaker
+Public site: https://amniworkshop.github.io/merry-labelmaker/  
+Repo: https://github.com/amniworkshop/merry-labelmaker
 
 ## Privacy rules
 
