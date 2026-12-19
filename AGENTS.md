@@ -71,3 +71,7 @@ Do not commit `packaging/store_identity.json`, `.pfx` files, `build/`, or `dist/
 - Add or update tests when behavior changes.
 - Keep the beginner path obvious: sample list, label number from the box, print at 100%.
 - Do not commit unless asked. Do not push unless asked.
+- Do not push straight to `master`. Open a pull request from a branch.
+- `master` requires a pull request, one approving review, resolved conversations, and passing `pytest` and `package` checks.
+- GitHub does not let anyone approve their own pull request. A second collaborator has to review.
+

@@ -53,6 +53,8 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
+Open a pull request for changes to `master`. That branch requires a review, passing tests, and a passing Windows package build.
+
 - `app/server.py`: local Flask server and window launcher
 - `app/render.py`: PDF drawing (ReportLab), Christmas artwork, previews (PyMuPDF)
 - `app/labels.py`: label sheet catalog. Add new sheets here.
