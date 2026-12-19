@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Labelmaker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<header>
+  <div class="brand">
+    <span class="logo">🎄</span>
+    <div>
+      <h1>Merry Labelmaker</h1>
+      <div class="sub" id="tagline-sub">Santa's workshop for envelope labels</div>
+    </div>
+  </div>
+  <div class="mode-switch" role="tablist">
+    <button data-mode="recipients" class="on">📬 Card Recipients</button>
+    <button data-mode="return">🏠 Return Address</button>
+  </div>
+  <div class="header-tools">
+    <button id="snowBtn" class="ghost" title="Toggle snow">❄️</button>
+    <button id="soundBtn" class="ghost" title="Toggle jingle">🔔</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============================ LEFT: the nice list ============================ -->
+  <section class="panel left" id="listPanel">
+    <h2>📜 The Nice List</h2>
+
+    <div class="card source">
+      <label class="lbl">Google Sheet link</label>
+      <div class="row">
+        <input id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/…">
+        <button id="fetchBtn" class="btn red">Fetch</button>
+      </div>
+      <div class="hint" id="sourceInfo">No list loaded yet.</div>
+      <div class="drop" id="drop">…or drop a <b>.csv</b> / <b>.xlsx</b> here, or <a href="#" id="browse">browse</a>
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xlsm" hidden>
+      </div>
+    </div>
+
+    <div class="card filters" id="filters">
+      <div class="grid2">
+        <div>
+          <label class="lbl">Who's getting a card?</label>
+          <select id="filterColumn"></select>
+        </div>
+        <div>
+          <label class="lbl">Print which name?</label>
+          <select id="nameColumn"></select>
+        </div>
+      </div>
+      <div class="row tight">
+        <input id="search" placeholder="🔎 Search names, cities…">
+        <select id="sort" title="Order">
+          <option value="sheet">Sheet order</option>
+          <option value="name">By last name</option>
+          <option value="zip">By ZIP</option>
+        </select>
+      </div>
+      <div class="row tight small">
+        <button class="link" id="selAll">Select all</button>
+        <button class="link" id="selNone">Select none</button>
+        <button class="link" id="selReset">Reset to sheet</button>
+        <span class="spacer"></span>
+        <span class="pill" id="missingPill" hidden></span>
+      </div>
+    </div>
+
+    <div class="people" id="people">
+      <div class="empty">
+        <div class="big">🦌</div>
+        Load your address sheet to get started!
+      </div>
+    </div>
+
+    <div class="counter" id="counter">
+      <div><b id="niceCount">0</b> on the nice list</div>
+      <div class="naughty"><span id="naughtyCount">0</span> on the naughty list 😈</div>
+    </div>
+  </section>
+
+  <!-- Return address editor (replaces the list in return mode) -->
+  <section class="panel left" id="returnPanel" hidden>
+    <h2>🏠 Your Return Address</h2>
+    <div class="card">
+      <label class="lbl">First line is styled like a name</label>
+      <textarea id="returnAddress" rows="5"></textarea>
+      <label class="lbl" style="margin-top:12px">How many labels? <span class="hint">(0 = fill the sheet)</span></label>
+      <input type="number" id="returnCount" min="0" max="2000" step="1">
+      <p class="hint">Tip: pick a small "Return Address" stock (Avery 5167 / 5195) or 2" rounds over on the right for little seals.</p>
+    </div>
+  </section>
+
+  <!-- ============================ CENTER: preview ============================ -->
+  <section class="stage">
+    <div class="stage-bar">
+      <div class="pager">
+        <button class="ghost" id="prevPage">◀</button>
+        <span id="pageInfo">Sheet 1 of 1</span>
+        <button class="ghost" id="nextPage">▶</button>
+      </div>
+      <div class="stock-name" id="stockName"></div>
+      <div class="zoom">
+        <span>🔍</span>
+        <input type="range" id="zoom" min="40" max="250" value="100">
+        <label class="toggle small"><input type="checkbox" id="lensToggle" checked><span>Magnifier</span></label>
+      </div>
+    </div>
+    <div class="desk" id="desk">
+      <div class="paper-wrap" id="paperWrap">
+        <img id="preview" alt="Label sheet preview" draggable="false">
+        <div class="lens" id="lens" hidden></div>
+        <div class="busy" id="busy" hidden><span>✨</span></div>
+      </div>
+    </div>
+    <div class="elf" id="elf">Elves standing by…</div>
+  </section>
+
+  <!-- ============================ RIGHT: controls ============================ -->
+  <section class="panel right">
+    <nav class="tabs">
+      <button data-tab="stock" class="on">🏷️ Labels</button>
+      <button data-tab="style">✒️ Style</button>
+      <button data-tab="flair">✨ Flair</button>
+      <button data-tab="print">🖨️ Print</button>
+    </nav>
+
+    <div class="tab" id="tab-stock">
+      <label class="lbl">Label stock <span class="hint">(look on the box for the product #)</span></label>
+      <input id="stockSearch" placeholder="Type a number… 5160, OL875, L7160, 2&quot; round">
+      <select id="stock" size="9"></select>
+      <div class="hint" id="stockNote"></div>
+
+      <div id="customBox" class="card inset" hidden>
+        <div class="grid3">
+          <div><label class="lbl">Paper</label><select data-c="page"><option value="letter">Letter</option><option value="a4">A4</option></select></div>
+          <div><label class="lbl">Across</label><input type="number" data-c="cols" min="1" max="10"></div>
+          <div><label class="lbl">Down</label><input type="number" data-c="rows" min="1" max="30"></div>
+          <div><label class="lbl">Width in</label><input type="number" data-c="w" step="0.01"></div>
+          <div><label class="lbl">Height in</label><input type="number" data-c="h" step="0.01"></div>
+          <div><label class="lbl">Shape</label><select data-c="shape"><option value="round">Rounded</option><option value="rect">Square</option><option value="circle">Circle/Oval</option></select></div>
+          <div><label class="lbl">Gap across</label><input type="number" data-c="gap_x" step="0.01"></div>
+          <div><label class="lbl">Gap down</label><input type="number" data-c="gap_y" step="0.01"></div>
+          <div><label class="lbl">Top margin</label><input type="number" data-c="top" step="0.01" placeholder="auto"></div>
+          <div><label class="lbl">Left margin</label><input type="number" data-c="left" step="0.01" placeholder="auto"></div>
+        </div>
+      </div>
+
+      <label class="lbl" style="margin-top:14px">Using a half-used sheet? Click the first empty label:</label>
+      <div class="startgrid" id="startGrid"></div>
+      <div class="row tight">
+        <div class="hint" id="startInfo"></div>
+        <span class="spacer"></span>
+        <label class="lbl inline">Copies each</label>
+        <input type="number" id="copies" min="1" max="20" style="width:64px">
+      </div>
+    </div>
+
+    <div class="tab" id="tab-style" hidden>
+      <label class="lbl">Color theme</label>
+      <div class="gallery themes" id="themeGallery"></div>
+
+      <label class="lbl">Name font</label>
+      <div class="fontpick" id="nameFontPick"></div>
+      <label class="lbl">Address font</label>
+      <div class="fontpick" id="addrFontPick"></div>
+      <div class="hint">✌️ Tip: a fancy name font + a clean address font keeps the mail carrier happy.</div>
+
+      <div class="grid2" style="margin-top:12px">
+        <div>
+          <label class="lbl">Name size <span id="ratioVal"></span></label>
+          <input type="range" id="nameRatio" min="0.8" max="2.2" step="0.05">
+        </div>
+        <div>
+          <label class="lbl">Max text size <span id="maxVal"></span></label>
+          <input type="range" id="maxSize" min="6" max="40" step="0.5">
+        </div>
+        <div>
+          <label class="lbl">Line spacing <span id="leadVal"></span></label>
+          <input type="range" id="lineSpacing" min="0.9" max="1.6" step="0.05">
+        </div>
+        <div>
+          <label class="lbl">Alignment</label>
+          <div class="seg" id="align">
+            <button data-v="left">Left</button><button data-v="center">Center</button><button data-v="right">Right</button>
+          </div>
+        </div>
+      </div>
+      <div class="row tight wrap">
+        <label class="toggle"><input type="checkbox" id="nameInColor"><span>Name in theme color</span></label>
+        <label class="toggle"><input type="checkbox" id="uppercase"><span>ADDRESS IN CAPS</span></label>
+      </div>
+
+      <label class="lbl" style="margin-top:12px">Tiny greeting above the name <span class="hint">(optional)</span></label>
+      <input id="tagline" placeholder="e.g. Merry & Bright">
+      <div class="chips" id="taglineChips"></div>
+    </div>
+
+    <div class="tab" id="tab-flair" hidden>
+      <div class="row tight">
+        <label class="lbl" style="margin:0">Little picture</label>
+        <span class="spacer"></span>
+        <label class="toggle"><input type="checkbox" id="surprise"><span>🎲 Surprise me (mix them up)</span></label>
+      </div>
+      <div class="gallery icons" id="iconGallery"></div>
+      <div class="grid2">
+        <div>
+          <label class="lbl">Where?</label>
+          <div class="seg" id="iconPos">
+            <button data-v="left">Left</button><button data-v="right">Right</button><button data-v="top">Above</button><button data-v="corner">Corner</button><button data-v="watermark">Ghost</button>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">Picture size <span id="iconScaleVal"></span></label>
+          <input type="range" id="iconScale" min="0.5" max="1.4" step="0.05">
+        </div>
+      </div>
+      <label class="lbl" style="margin-top:12px">Border &amp; decoration</label>
+      <div class="gallery decor" id="decorGallery"></div>
+      <label class="toggle"><input type="checkbox" id="bgTint"><span>Soft tinted background</span></label>
+    </div>
+
+    <div class="tab" id="tab-print" hidden>
+      <div class="card inset">
+        <b>🎯 Printer alignment</b>
+        <p class="hint">Print a test on plain paper, hold it up to a label sheet against a window, and nudge until the boxes line up.</p>
+        <div class="grid2">
+          <div><label class="lbl">Nudge right → <span id="nxVal"></span></label><input type="range" id="nudgeX" min="-0.25" max="0.25" step="0.01"></div>
+          <div><label class="lbl">Nudge down ↓ <span id="nyVal"></span></label><input type="range" id="nudgeY" min="-0.25" max="0.25" step="0.01"></div>
+        </div>
+        <div class="row tight">
+          <button class="btn" id="testBtn">🧪 Print test sheet (with outlines)</button>
+          <button class="link" id="nudgeReset">reset</button>
+        </div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="printOutlines"><span>Print label outlines on the real thing (usually off)</span></label>
+      <div class="card inset">
+        <b>🖨️ Printing tips</b>
+        <ul class="tips">
+          <li>Print at <b>Actual size / 100%</b> — not "Fit to page".</li>
+          <li>Set paper type to <b>Labels</b> if your printer has it.</li>
+          <li>Check which way your printer feeds — print one test on plain paper first!</li>
+        </ul>
+        <button class="link" id="openFolder">📂 Open my labels folder</button>
+      </div>
+    </div>
+
+    <div class="make">
+      <div class="summary" id="summary"></div>
+      <button class="btn huge" id="makeBtn">🎅 Make My Labels!</button>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<div class="modal" id="fetchModal" hidden>
+  <div class="modal-card">
+    <div class="big spin">🎁</div>
+    <h3>Fetching your sheet…</h3>
+    <p>Your browser is downloading it as a CSV using your Google sign-in. I'll grab it from your Downloads folder automatically.</p>
+    <p class="hint">If Chrome asks where to save, just hit Save. Nothing happening? Make sure you're signed in to Google in your default browser.</p>
+    <button class="btn" id="cancelFetch">Cancel</button>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+<script src="/static/app.js"></script>
+</body>
+</html>

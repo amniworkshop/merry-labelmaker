@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local runtime data: address lists, settings, logs, and the app browser profile
+data/*
+!data/.gitkeep
+
+# Generated label PDFs
+output/*
+!output/.gitkeep
+
+# Windows / editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
