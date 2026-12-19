@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merry Labelmaker — Christmas card address labels</title>
+  <meta name="description" content="Print Christmas card address labels from your own list. Free Windows app. Your addresses stay on your computer.">
+  <meta property="og:title" content="Merry Labelmaker">
+  <meta property="og:description" content="Christmas card address labels without the paid spreadsheet add-on. Free, local, and private.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ryedwards.github.io/merry-labelmaker/">
+  <meta property="og:image" content="https://ryedwards.github.io/merry-labelmaker/images/sheet.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="#top">
+      <span class="logo" aria-hidden="true">🎄</span>
+      <span>
+        <strong>Merry Labelmaker</strong>
+        <em>Santa's workshop for envelope labels</em>
+      </span>
+    </a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#looks">Looks</a>
+      <a href="#start">Get started</a>
+      <a class="nav-cta" href="#start">Download</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Free for Windows · stays on your PC</p>
+        <h1>Christmas card labels, without the fuss</h1>
+        <p class="lede">Load your address list, pick the labels from the box, and print a sheet that looks like the holidays. Made for families who just want the cards in the mail.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/ryedwards/merry-labelmaker/releases">Download the beta</a>
+          <a class="btn" href="#start">See the easy steps</a>
+        </div>
+        <p class="fine">No account. No subscription. Your mailing list is never uploaded to a Merry Labelmaker service.</p>
+      </div>
+      <figure class="hero-art">
+        <img src="images/label-classic.png" alt="Sample holiday address label for the Kringle Family" width="520" height="200">
+        <img class="hero-sheet" src="images/sheet.png" alt="A full sheet of sample Christmas address labels" width="420" height="545">
+      </figure>
+    </section>
+
+    <section class="shot-wrap" aria-label="Merry Labelmaker screenshot">
+      <img src="images/app.png" alt="Merry Labelmaker with a sample Nice List and a preview of printed labels" width="1500" height="950">
+    </section>
+
+    <section id="how" class="panel">
+      <p class="eyebrow">Three easy steps</p>
+      <h2>From list to mailbox</h2>
+      <ol class="steps">
+        <li>
+          <span>1</span>
+          <div>
+            <h3>Load your list</h3>
+            <p>Paste a Google Sheet link, drop in a CSV or Excel file, or try the sample list of pretend North Pole families first.</p>
+          </div>
+        </li>
+        <li>
+          <span>2</span>
+          <div>
+            <h3>Pick the labels</h3>
+            <p>Type the number printed on the box, such as Avery 5160. Reusing a half-used sheet? Click the first empty label.</p>
+          </div>
+        </li>
+        <li>
+          <span>3</span>
+          <div>
+            <h3>Print at 100%</h3>
+            <p>Click Make My Labels, then print the PDF at Actual size. A test page on plain paper saves a wasted sheet.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="looks" class="panel">
+      <p class="eyebrow">Style and flair</p>
+      <h2>Looks like the holidays</h2>
+      <p class="section-lede">Festive fonts, little drawings, borders, and a short greeting above the name. Hover a font in the app to try it before you pick it.</p>
+      <div class="label-grid">
+        <figure>
+          <img src="images/label-classic.png" alt="Classic Christmas label with holly">
+          <figcaption>Classic Christmas</figcaption>
+        </figure>
+        <figure>
+          <img src="images/label-frosty.png" alt="Frosty Morning label with a snowflake">
+          <figcaption>Frosty Morning</figcaption>
+        </figure>
+        <figure>
+          <img src="images/label-gilded.png" alt="Gilded and Gold label with a wreath">
+          <figcaption>Gilded &amp; Gold</figcaption>
+        </figure>
+        <figure>
+          <img src="images/label-candy.png" alt="Candy Cane Lane label with a candy cane">
+          <figcaption>Candy Cane Lane</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cards">
+      <article>
+        <h3>Private by default</h3>
+        <p>The app runs on your computer. Address lists, settings, and PDFs stay in your own folders.</p>
+      </article>
+      <article>
+        <h3>Works with real label sheets</h3>
+        <p>About 100 layouts, including Avery, store-brand copies, A4 sheets, and a custom size you can measure yourself.</p>
+      </article>
+      <article>
+        <h3>Return addresses too</h3>
+        <p>Switch to Return Address mode for matching seals and envelope corners from the same festive styles.</p>
+      </article>
+    </section>
+
+    <section id="start" class="panel start">
+      <p class="eyebrow">For family and friends</p>
+      <h2>Get Merry Labelmaker on your PC</h2>
+      <p class="section-lede">This is a Windows beta. It does not need Python. A Microsoft Store listing comes after friends have tried it.</p>
+      <ol class="install">
+        <li><b>Download</b> the beta zip from the Releases page and choose <b>Extract All</b>.</li>
+        <li>Open the extracted folder and double-click <b>MerryLabelmaker.exe</b>.</li>
+        <li>If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Click <b>Try a sample list</b> so you can look around with pretend names before you load your own.</li>
+      </ol>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/ryedwards/merry-labelmaker/releases">Download the beta</a>
+        <button class="btn" type="button" id="copyLink">Copy this page’s link</button>
+      </div>
+      <p class="fine" id="copyStatus" hidden>Link copied. Paste it into a text or email.</p>
+      <aside class="tip">
+        <h3>If Windows shows a blue warning</h3>
+        <p>Downloaded programs can trigger “Windows protected your PC.” Choose <b>More info</b>, then <b>Run anyway</b>, and only if you downloaded Merry Labelmaker from this page or from the GitHub project.</p>
+      </aside>
+    </section>
+
+    <section class="panel faq">
+      <h2>Questions people actually ask</h2>
+      <details open>
+        <summary>Does my address list go on the internet?</summary>
+        <p>No. Merry Labelmaker runs on your PC. If you fetch a private Google Sheet, your own browser downloads it because you are already signed in to Google. The app does not send the list to a Merry Labelmaker server.</p>
+      </details>
+      <details>
+        <summary>Do I need a Google Sheet?</summary>
+        <p>No. A CSV or Excel file works too. A sheet is handy if the family list already lives in Google.</p>
+      </details>
+      <details>
+        <summary>Will this work on a Mac?</summary>
+        <p>Not yet. This version is for Windows 10 or later, with Microsoft Edge or Google Chrome.</p>
+      </details>
+      <details>
+        <summary>The labels printed too far left or right. What now?</summary>
+        <p>Print a test on plain paper, hold it up to a label sheet against a window, and use the nudge sliders. Always print at 100% / Actual size, not Fit to page.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Merry Labelmaker is free and open source under the MIT license. Bundled fonts keep their own open licenses.</p>
+    <p>
+      <a href="https://github.com/ryedwards/merry-labelmaker">View the project on GitHub</a>
+      ·
+      <a href="https://github.com/ryedwards/merry-labelmaker/blob/master/fonts/NOTICE.txt">Font credits</a>
+    </p>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

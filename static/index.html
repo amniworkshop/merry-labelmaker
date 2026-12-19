@@ -43,6 +43,7 @@
       <div class="drop" id="drop">…or drop a <b>.csv</b> / <b>.xlsx</b> here, or <a href="#" id="browse">browse</a>
         <input type="file" id="fileInput" accept=".csv,.xlsx,.xlsm" hidden>
       </div>
+      <button class="btn" id="sampleBtn" type="button">Try a sample list (fake names)</button>
     </div>
 
     <div class="card filters" id="filters">
@@ -74,9 +75,14 @@
     </div>
 
     <div class="people" id="people">
-      <div class="empty">
+      <div class="empty" id="welcome">
         <div class="big">🦌</div>
-        Load your address sheet to get started!
+        <p><b>Three easy steps</b></p>
+        <ol class="steps">
+          <li>Load your address list, or try the sample.</li>
+          <li>Pick the label sheet that matches the box.</li>
+          <li>Click <b>Make My Labels</b> and print at 100%.</li>
+        </ol>
       </div>
     </div>
 

@@ -6,9 +6,10 @@ import pathlib
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-BUNDLED_DIR = ROOT / "fonts"
-CACHE = ROOT / "data" / "system_fonts.json"
+import paths
+
+BUNDLED_DIR = paths.FONTS
+CACHE = paths.DATA / "system_fonts.json"
 WIN_FONTS = pathlib.Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
 LOCAL_FONTS = pathlib.Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "Windows" / "Fonts"
 

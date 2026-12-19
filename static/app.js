@@ -102,6 +102,16 @@ function setupList() {
   $("#selAll").onclick = () => bulk(true);
   $("#selNone").onclick = () => bulk(false);
   $("#selReset").onclick = () => { set({ overrides: {} }); renderPeople(); toast("Back to whatever the sheet says ✔"); };
+  $("#sampleBtn").onclick = loadSample;
+}
+
+async function loadSample() {
+  try {
+    const r = await api("/api/sample", {});
+    onData(r.data);
+    toast(`📜 Loaded <b>${r.data.people.length}</b> sample names. These are pretend people.`);
+    jingle(3);
+  } catch (e) { toast(esc(e.message), true); }
 }
 
 async function upload(file) {
@@ -109,9 +119,9 @@ async function upload(file) {
   try {
     const r = await api("/api/upload", fd);
     onData(r.data);
-    toast(`📜 Loaded <b>${r.data.people.length}</b> people from ${file.name}`);
+    toast(`📜 Loaded <b>${r.data.people.length}</b> people from ${esc(file.name)}`);
     jingle(3);
-  } catch (e) { toast(e.message, true); }
+  } catch (e) { toast(esc(e.message), true); }
 }
 
 let fetchTimer = null;
@@ -129,10 +139,10 @@ async function fetchSheet() {
       $("#fetchModal").hidden = true;
       if (s.status === "done") { onData(s.data); toast(`📜 Fetched <b>${s.data.people.length}</b> people fresh from Google Sheets!`); jingle(3); confetti(60); }
       else if (s.status === "timeout") toast("Didn't see a download show up. You can also do File → Download → CSV in Sheets and drop it here.", true, 8000);
-      else if (s.status !== "idle") toast(s.error || "Something went wrong fetching the sheet", true);
+      else if (s.status !== "idle") toast(esc(s.error || "Something went wrong fetching the sheet"), true);
     };
     poll();
-  } catch (e) { toast(e.message, true); }
+  } catch (e) { toast(esc(e.message), true); }
 }
 $("#cancelFetch").onclick = () => { clearTimeout(fetchTimer); $("#fetchModal").hidden = true; api("/api/cancel_fetch", {}); };
 
@@ -482,7 +492,7 @@ async function generate(test) {
     if (!test) { confetti(160); jingle(5); }
     toast(`${test ? "🧪 Test sheet" : "🎉 " + r.count + " labels"} on ${r.pages} sheet${r.pages > 1 ? "s" : ""} — opening the PDF! <a id="of">Show folder</a>`, false, 7000);
     $("#of")?.addEventListener("click", () => api("/api/open_folder", {}));
-  } catch (e) { toast(e.message, true); }
+  } catch (e) { toast(esc(e.message), true); }
   btn.disabled = false;
   btn.textContent = "🎅 Make My Labels!";
 }
@@ -542,7 +552,7 @@ const refreshPreview = debounce(async () => {
     if (changed) { renderStartGrid(); window.applyZoom && applyZoom(); }
     LAST = r;
     syncSummary();
-  } catch (e) { toast(e.message, true); }
+  } catch (e) { toast(esc(e.message), true); }
   if (seq === previewSeq) $("#busy").hidden = true;
 }, 220);
 let LAST = null;
@@ -635,4 +645,4 @@ function ding() { if (S.sound) bell(0, 1318, .06); }
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
-boot().catch(e => toast("Couldn't start: " + e.message, true, 20000));
+boot().catch(e => toast("Couldn't start: " + esc(e.message), true, 20000));

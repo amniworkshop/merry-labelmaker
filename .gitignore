@@ -12,6 +12,13 @@ data/*
 output/*
 !output/.gitkeep
 
+# Packaging output
+build/
+dist/
+*.spec.bak
+packaging/store_identity.json
+packaging/*.pfx
+
 # Windows / editor junk
 Thumbs.db
 Desktop.ini

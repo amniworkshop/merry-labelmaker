@@ -1,4 +1,4 @@
-"""Christmas Card Label Maker — local web app server.
+"""Merry Labelmaker — local web app server.
 
 Runs on 127.0.0.1 only. Opens itself in an app-style Edge/Chrome window and
 shuts down a little while after that window is closed.
@@ -22,17 +22,20 @@ from flask import Flask, jsonify, request, send_file, send_from_directory
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import fonts  # noqa: E402
 import labels  # noqa: E402
+import paths  # noqa: E402
 import render  # noqa: E402
 import sheet  # noqa: E402
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
-OUT = ROOT / "output"
-STATIC = ROOT / "static"
-SETTINGS_FILE = DATA / "settings.json"
+ROOT = paths.HOME
+DATA = paths.DATA
+OUT = paths.OUT
+STATIC = paths.STATIC
+SETTINGS_FILE = paths.SETTINGS_FILE
 PORT = 8765
-DATA.mkdir(exist_ok=True)
-OUT.mkdir(exist_ok=True)
+MAX_UPLOAD = 8 * 1024 * 1024
+ALLOWED_HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
+ALLOWED_ORIGINS = {f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"}
+paths.ensure_dirs()
 
 DEFAULTS = {
     "sheet_url": "",
@@ -74,8 +77,20 @@ DEFAULTS = {
 
 app = Flask(__name__, static_folder=None)
 app.json.sort_keys = False
+app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD
 state = {"data": None, "source": None, "fetch": None, "last_ping": time.time(), "pinged": False}
 lock = threading.Lock()
+
+
+@app.before_request
+def guard_local_only():
+    """Keep other websites and DNS-rebinding tricks from driving this local server."""
+    host = (request.host or "").lower()
+    if host not in ALLOWED_HOSTS and not app.config.get("TESTING"):
+        return jsonify(error="Merry Labelmaker only accepts requests from this computer."), 403
+    origin = request.headers.get("Origin")
+    if origin and origin not in ALLOWED_ORIGINS:
+        return jsonify(error="Merry Labelmaker only accepts requests from this computer."), 403
 
 
 # --------------------------------------------------------------------------- settings & data
@@ -91,6 +106,13 @@ def load_settings():
 
 def save_settings(s):
     SETTINGS_FILE.write_text(json.dumps(s, indent=2), "utf-8")
+
+
+def clean_settings(patch):
+    """Keep only known settings keys so a bad request cannot invent new ones."""
+    if not isinstance(patch, dict):
+        return {}
+    return {k: v for k, v in patch.items() if k in DEFAULTS}
 
 
 def load_cached_sheet():
@@ -198,6 +220,11 @@ def current_label(S):
 
 
 # --------------------------------------------------------------------------- routes
+@app.errorhandler(413)
+def too_large(_e):
+    return jsonify(error="That file is too big. Address lists should be under 8 MB."), 413
+
+
 @app.get("/")
 def index():
     return send_from_directory(STATIC, "index.html")
@@ -235,7 +262,7 @@ def api_state():
 @app.post("/api/settings")
 def api_settings():
     s = load_settings()
-    s.update(request.json or {})
+    s.update(clean_settings(request.json or {}))
     save_settings(s)
     return jsonify(ok=True)
 
@@ -245,8 +272,23 @@ def api_upload():
     f = request.files.get("file")
     if not f:
         return jsonify(error="No file"), 400
+    name = f.filename or "upload.csv"
+    if not name.lower().endswith((".csv", ".xlsx", ".xlsm")):
+        return jsonify(error="Please drop a .csv or .xlsx address list."), 400
     try:
-        ingest(f.read(), f.filename, f.filename)
+        ingest(f.read(), name, name)
+    except Exception as e:  # noqa: BLE001
+        return jsonify(error=str(e)), 400
+    return jsonify(data=data_payload())
+
+
+@app.post("/api/sample")
+def api_sample():
+    sample = paths.SAMPLES / "nice_list.csv"
+    if not sample.exists():
+        return jsonify(error="The sample address list is missing from this copy of the app."), 404
+    try:
+        ingest(sample.read_bytes(), sample.name, "Sample list (fake names)")
     except Exception as e:  # noqa: BLE001
         return jsonify(error=str(e)), 400
     return jsonify(data=data_payload())
@@ -268,6 +310,35 @@ def sheet_ids(url):
         return None, None
     g = re.search(r"[#&?]gid=(\d+)", url)
     return m.group(1), g.group(1) if g else None
+
+
+def csv_snapshot(folder):
+    snap = {}
+    for p in pathlib.Path(folder).glob("*.csv"):
+        try:
+            st = p.stat()
+            snap[str(p.resolve())] = (st.st_mtime, st.st_size)
+        except OSError:
+            continue
+    return snap
+
+
+def new_csv_downloads(folder, since, before):
+    """CSV files that appeared or changed after a fetch started."""
+    found = []
+    for p in pathlib.Path(folder).glob("*.csv"):
+        try:
+            st = p.stat()
+            key = str(p.resolve())
+        except OSError:
+            continue
+        prev = before.get(key)
+        unchanged = prev and st.st_mtime <= prev[0] and st.st_size == prev[1]
+        if unchanged or st.st_mtime < since or st.st_size <= 0:
+            continue
+        found.append(p)
+    found.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return found
 
 
 @app.post("/api/fetch_sheet")
@@ -292,7 +363,12 @@ def api_fetch_sheet():
     except Exception:  # noqa: BLE001
         pass
     # 2) Private sheet: let the user's own signed-in browser download the CSV, then grab it
-    state["fetch"] = {"since": time.time() - 2, "dir": str(downloads_dir())}
+    downloads = downloads_dir()
+    state["fetch"] = {
+        "since": time.time() - 2,
+        "dir": str(downloads),
+        "before": csv_snapshot(downloads),
+    }
     webbrowser.open(export)
     return jsonify(status="waiting", downloads=state["fetch"]["dir"])
 
@@ -302,18 +378,23 @@ def api_fetch_status():
     f = state.get("fetch")
     if not f:
         return jsonify(status="idle")
-    d = pathlib.Path(f["dir"])
+    candidates = new_csv_downloads(f["dir"], f["since"], f.get("before") or {})
     newest = None
-    for p in d.glob("*.csv"):
+    parsed_error = None
+    for p in candidates:
         try:
-            st = p.stat()
-        except OSError:
+            parsed = sheet.read_file(p.read_bytes(), p.name)
+        except Exception as e:  # noqa: BLE001
+            parsed_error = str(e)
             continue
-        if st.st_mtime >= f["since"] and st.st_size > 0 and (newest is None or st.st_mtime > newest.stat().st_mtime):
+        if parsed.get("people"):
             newest = p
+            break
     if not newest:
         if time.time() - f["since"] > 180:
             state["fetch"] = None
+            if parsed_error:
+                return jsonify(status="error", error=parsed_error)
             return jsonify(status="timeout")
         return jsonify(status="waiting")
     time.sleep(0.4)  # let the browser finish writing
@@ -323,7 +404,7 @@ def api_fetch_status():
         state["fetch"] = None
         return jsonify(status="error", error=str(e))
     state["fetch"] = None
-    try:  # tidy up: keep the user's Downloads folder clean (we saved our own copy)
+    try:  # tidy up only the file we just imported
         newest.unlink()
     except OSError:
         pass
@@ -338,7 +419,7 @@ def api_cancel_fetch():
 
 def _settings_from_request():
     S = load_settings()
-    S.update((request.json or {}).get("settings", {}))
+    S.update(clean_settings((request.json or {}).get("settings", {})))
     return S
 
 
@@ -472,7 +553,7 @@ def main():
     threading.Thread(target=watchdog, daemon=True).start()
     if not os.environ.get("LABELMAKER_NO_WINDOW"):
         threading.Timer(0.8, open_window, args=(url,)).start()
-    print(f"Christmas Card Label Maker running at {url}  (close the app window to quit)")
+    print(f"Merry Labelmaker running at {url}  (close the app window to quit)")
     app.run(host="127.0.0.1", port=PORT, debug=False, threaded=True)
 
 

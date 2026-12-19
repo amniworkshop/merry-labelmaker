@@ -1,0 +1,31 @@
+name: windows-build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller pillow
+      - name: Build beta zip
+        shell: pwsh
+        run: |
+          python packaging/make_assets.py
+          python -m PyInstaller --noconfirm packaging/merry_labelmaker.spec
+          Copy-Item packaging/BETA.txt "dist/MerryLabelmaker/READ ME FIRST.txt"
+          Copy-Item LICENSE dist/MerryLabelmaker/LICENSE
+          Compress-Archive -Path dist/MerryLabelmaker -DestinationPath dist/MerryLabelmaker-beta.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MerryLabelmaker-beta
+          path: dist/MerryLabelmaker-beta.zip

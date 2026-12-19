@@ -95,8 +95,10 @@ main { position: relative; z-index: 1; display: grid; grid-template-columns: 360
 .drop { margin-top: 10px; border: 2px dashed var(--line); border-radius: 10px; padding: 10px; text-align: center; font-size: 13px; color: var(--muted); transition: .15s; }
 .drop.over { border-color: var(--gold); background: #fff6df; color: var(--ink); }
 .drop a { color: var(--red); font-weight: 700; }
+#sampleBtn { width: 100%; margin-top: 10px; }
 .people { flex: 1; overflow: auto; padding: 4px 10px 10px; min-height: 0; }
-.empty { text-align: center; color: var(--muted); padding: 40px 20px; }
+.empty { text-align: center; color: var(--muted); padding: 28px 18px; }
+.empty .steps { text-align: left; margin: 12px auto 0; padding-left: 22px; max-width: 260px; line-height: 1.45; }
 .big { font-size: 46px; }
 .section { margin-top: 10px; }
 .section-head { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; background: var(--cream); padding: 6px 6px; z-index: 1; cursor: pointer; user-select: none; }
