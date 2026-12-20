@@ -4,7 +4,5 @@ This folder is the public website for Merry Labelmaker.
 
 Live site: https://amniworkshop.github.io/merry-labelmaker/
 
-GitHub Actions publishes this folder to GitHub Pages.
-
-The download buttons point at GitHub Releases. Attach `MerryLabelmaker-beta.zip`
-to each beta release.
+GitHub Actions runs `tools/build_site.py`, which publishes this folder at the
+site root and the browser app from `web/` at `/app/`.
