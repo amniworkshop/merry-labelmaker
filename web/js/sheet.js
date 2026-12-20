@@ -1,5 +1,5 @@
 // Reads the address list (CSV or XLSX) and figures out what's what.
-// Ported from app/sheet.py. Everything happens in the browser.
+// Everything happens in the browser.
 import { readXlsxRows } from "./xlsx.js";
 
 const NAME_HINTS = ["formal name", "informal name", "name", "full name", "recipient", "addressee", "family"];

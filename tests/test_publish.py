@@ -18,8 +18,7 @@ def test_git_does_not_track_private_runtime_files():
         assert not any(name in lowered for name in PRIVATE_NAMES)
         assert not lowered.endswith(".pdf")
         assert not lowered.startswith(".venv/")
-        assert "data/" not in lowered or lowered == "data/.gitkeep"
-        assert "output/" not in lowered or lowered == "output/.gitkeep"
+        assert not lowered.startswith(("data/", "output/"))
 
 
 def test_sample_list_uses_pretend_people_only():

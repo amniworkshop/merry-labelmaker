@@ -1,5 +1,4 @@
 // Turns the loaded list + settings into labels, previews and PDFs.
-// Ported from the request handlers in app/server.py.
 import { addressLines, personKey, truthy } from "./sheet.js";
 import { getLabel, DEFAULT_ID } from "./labels.js";
 import { CanvasSurface, PdfSurface, H } from "./surface.js";

@@ -31,7 +31,7 @@ function contentStreams(bytes) {
   return out;
 }
 
-test("filters by the Christmas Card column like the desktop app", async () => {
+test("filters by the Christmas Card column", async () => {
   const D = await sample();
   const items = makeItems(settings(), D);
   assert.equal(items.length, 6);

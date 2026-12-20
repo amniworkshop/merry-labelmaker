@@ -1,4 +1,4 @@
-// Draws label sheets. Ported from app/render.py: same themes, icons, borders and
+// Draws label sheets: themes, icons, borders and
 // text fitting. All artwork is vector-drawn, so it prints crisp at any size.
 // Icons are drawn in a 0..100 box (y up) and scaled into place.
 import { H, shade, rgba } from "./surface.js";

@@ -6,7 +6,7 @@
 
 Run it before previewing the site locally:
 
-    python packaging/build_site.py
+    python tools/build_site.py
     python -m http.server 8000 --directory _site
     # then open http://localhost:8000/app/
 """

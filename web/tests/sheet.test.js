@@ -43,7 +43,7 @@ test("address lines restore lost leading zeros and add foreign countries", () =>
   assert.deepEqual(addressLines(p, mapping, "Name", true)[1].at(-1), "CANADA");
 });
 
-test("truthy matches the Python rules", () => {
+test("truthy treats yes/true/x/1 as yes", () => {
   for (const v of ["yes", "x", "1", "$5", "TRUE", "True"]) assert.equal(truthy(v), true, v);
   for (const v of ["", "no", "0", "false", "-", "x-", " N ", "$0", "-3"]) assert.equal(truthy(v), false, v);
 });
@@ -58,7 +58,7 @@ test("xlsx: first sheet, numbers, booleans, and padding", async () => {
   assert.ok(!rows.flat().includes("This second sheet should be ignored"));
 });
 
-test("xlsx parses the same as Python's openpyxl reader", async () => {
+test("xlsx reads the first sheet like a spreadsheet app shows it", async () => {
   const d = await readFile(fixture("nice_list.xlsx"), "nice_list.xlsx");
   assert.equal(d.people.length, 8);
   assert.deepEqual(d.people.map(p => p.fields.Zip), ["99705", "99705", "99705", "99705", "5001", "97001", "4001", "yes"]);
@@ -74,4 +74,13 @@ test("Google Sheets links turn into CSV export links", () => {
 test("person keys are stable across reloads", async () => {
   const a = await readFile(sampleBytes(), "nice_list.csv"), b = await readFile(sampleBytes(), "nice_list.csv");
   assert.deepEqual(a.people.map(p => personKey(p, a)), b.people.map(p => personKey(p, b)));
+});
+
+test("the starter template fills every column and both sections", async () => {
+  const bytes = new Uint8Array(readFileSync(new URL("../../samples/address_template.csv", import.meta.url)));
+  const d = await readFile(bytes, "address_template.csv");
+  assert.ok(Object.values(d.mapping).every(Boolean), JSON.stringify(d.mapping));
+  assert.deepEqual(d.flag_columns, ["Christmas Card"]);
+  assert.deepEqual(d.people.map(p => p.section), ["Family", "Friends", "Friends"]);
+  assert.ok(d.people.every(p => p.has_address));
 });

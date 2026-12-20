@@ -3,21 +3,13 @@
 __pycache__/
 *.py[cod]
 *$py.class
+node_modules/
 
-# Local runtime data: address lists, settings, logs, and the app browser profile
-data/*
-!data/.gitkeep
-
-# Generated label PDFs
-output/*
-!output/.gitkeep
-
-# Packaging output
-build/
-dist/
-*.spec.bak
-packaging/store_identity.json
-packaging/*.pfx
+# Never commit real address lists, settings, or PDFs. data/ and output/ were
+# used by the retired Windows app and may still hold a real list on old checkouts.
+data/
+output/
+*.pdf
 
 # Windows / editor junk
 Thumbs.db
@@ -25,5 +17,9 @@ Desktop.ini
 .DS_Store
 *.log
 
-# Assembled GitHub Pages site (packaging/build_site.py)
+# Assembled GitHub Pages site (tools/build_site.py)
 _site/
+
+# Leftover output from the retired Windows build
+build/
+dist/

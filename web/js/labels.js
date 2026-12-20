@@ -1,4 +1,4 @@
-// Catalog of label sheet layouts (ported from app/labels.py).
+// Catalog of label sheet layouts.
 //
 // All measurements are in inches (A4 stock is converted from mm). Each entry:
 //   page      - [width, height] of the sheet
