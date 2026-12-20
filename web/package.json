@@ -1,0 +1,9 @@
+{
+  "name": "merry-labelmaker-web",
+  "private": true,
+  "type": "module",
+  "description": "Browser edition of Merry Labelmaker. No dependencies; tests use Node's built-in runner.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

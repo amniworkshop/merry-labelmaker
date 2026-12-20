@@ -24,3 +24,6 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 *.log
+
+# Assembled GitHub Pages site (packaging/build_site.py)
+_site/
