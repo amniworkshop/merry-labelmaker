@@ -11,7 +11,7 @@ Nothing to install. It works on a PC, Mac, Chromebook, or iPad. Your address lis
 ## For people who just want to print labels
 
 1. Open the [app](https://amniworkshop.github.io/merry-labelmaker/app/).
-2. Load your address list (paste a Google Sheet link, or drop in a `.csv` or `.xlsx`), or click **Try a sample list**.
+2. Load your address list (paste a Google Sheet link, or drop in a `.csv` or `.xlsx`), or click **Try a sample list**. No list yet? The app has a starter template to download and fill in.
 3. Pick the label number from the box, then click **Make My Labels**.
 4. Print the PDF from your Downloads folder at **100% / Actual size**.
 
