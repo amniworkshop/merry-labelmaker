@@ -48,8 +48,21 @@ def test_label_catalog_matches_python():
         assert a["page"] == pytest.approx(list(b["page"]))
 
 
+def test_template_detects_every_column():
+    d = sheet.read_file((ROOT / "samples" / "address_template.csv").read_bytes(), "address_template.csv")
+    assert all(d["mapping"].values()), d["mapping"]
+    assert d["flag_columns"] == ["Christmas Card"]
+    assert [p["section"] for p in d["people"]] == ["Family", "Friends", "Friends"]
+    assert all(p["has_address"] for p in d["people"])
+
+
+def test_page_links_to_the_template():
+    assert 'href="samples/address_template.csv"' in (WEB / "index.html").read_text("utf-8")
+
+
 @needs_node
-@pytest.mark.parametrize("path", ["samples/nice_list.csv", "web/tests/fixtures/nice_list.xlsx"])
+@pytest.mark.parametrize("path", ["samples/nice_list.csv", "samples/address_template.csv",
+                                  "web/tests/fixtures/nice_list.xlsx"])
 def test_list_parsing_matches_python(path):
     script = (
         'import { readFileSync } from "node:fs"; import { readFile, addressLines } from "./js/sheet.js";'
@@ -98,7 +111,8 @@ def test_site_build_puts_the_app_fonts_and_sample_in_place(tmp_path, monkeypatch
     out = build_site.build(tmp_path / "_site")
     app = out / "app"
     assert (out / "index.html").exists()
-    for name in ("index.html", "style.css", "sw.js", "manifest.webmanifest", "js/app.js", "samples/nice_list.csv"):
+    for name in ("index.html", "style.css", "sw.js", "manifest.webmanifest", "js/app.js",
+                 "samples/nice_list.csv", "samples/address_template.csv"):
         assert (app / name).exists(), name
     assert not (app / "tests").exists()
     assert not (app / "package.json").exists()

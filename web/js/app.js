@@ -208,6 +208,7 @@ function forgetList() {
   $("#filterColumn").innerHTML = "";
   $("#nameColumn").innerHTML = "";
   $("#forgetBtn").hidden = true;
+  $(".template").hidden = false;
   renderCounts();
   toast("🧹 Forgot your list and picks on this browser.");
 }
@@ -216,6 +217,7 @@ function onData(data) {
   D = data;
   $("#sourceInfo").innerHTML = data.source ? `✅ <b>${data.people.filter(p => p.has_address).length}</b> addresses · from ${esc(data.source.file)} · ${esc(data.source.when)}` : "";
   $("#forgetBtn").hidden = false;
+  $(".template").hidden = true;
   const fc = $("#filterColumn");
   fc.innerHTML = `<option value="">Everyone</option>` +
     data.flag_columns.map(c => `<option value="${esc(c)}">✔ ${esc(c)}</option>`).join("");

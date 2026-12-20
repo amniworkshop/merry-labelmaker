@@ -261,3 +261,10 @@ noscript { display: block; color: #fff; padding: 40px; text-align: center; font-
   .stock-name { order: 3; width: 100%; flex: none; }
   .tabs button { font-size: 13px; }
 }
+
+/* list filters: one control per row */
+.filters .field + .field { margin-top: 2px; }
+.filters .field .lbl { margin: 6px 0 4px; }
+.filters select, .filters input { padding: 7px 10px; }
+.template { margin-top: 8px; line-height: 1.45; }
+.template a { color: var(--red); font-weight: 700; }

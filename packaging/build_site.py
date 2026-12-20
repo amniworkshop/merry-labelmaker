@@ -1,8 +1,8 @@
 """Assemble the GitHub Pages site into _site/.
 
     _site/            the family website (docs/)
-    _site/app/        the browser app (web/), plus the bundled fonts and the
-                      fake sample list it needs
+    _site/app/        the browser app (web/), plus the bundled fonts, the fake
+                      sample list, and the starter template it needs
 
 Run it before previewing the site locally:
 
@@ -40,7 +40,8 @@ def build(out=OUT):
             shutil.copy2(f, fonts / f.name)
     (fonts / "fonts.json").write_text(json.dumps(stems), "utf-8")
     (app / "samples").mkdir()
-    shutil.copy2(ROOT / "samples" / "nice_list.csv", app / "samples" / "nice_list.csv")
+    for name in ("nice_list.csv", "address_template.csv"):
+        shutil.copy2(ROOT / "samples" / name, app / "samples" / name)
     (out / ".nojekyll").write_text("", "utf-8")
     return out
 

@@ -23,7 +23,8 @@ def test_git_does_not_track_private_runtime_files():
 
 
 def test_sample_list_uses_pretend_people_only():
-    text = (ROOT / "samples" / "nice_list.csv").read_text(encoding="utf-8")
-    assert "Candy Cane Lane" in text
-    assert "Williams" not in text
-    assert "Malinowski" not in text
+    for name in ("nice_list.csv", "address_template.csv"):
+        text = (ROOT / "samples" / name).read_text(encoding="utf-8")
+        assert "Candy Cane Lane" in text
+        assert "Williams" not in text
+        assert "Malinowski" not in text
