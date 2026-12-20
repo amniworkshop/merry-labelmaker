@@ -2,8 +2,8 @@
 
 Windows desktop app for Christmas card address labels. It runs a local Flask server and opens Edge or Chrome. Address lists, settings, and PDFs stay on the user's PC.
 
-Public site: https://ryedwards.github.io/merry-labelmaker/  
-Repo: https://github.com/ryedwards/merry-labelmaker
+Public site: https://amniworkshop.github.io/merry-labelmaker/  
+Repo: https://github.com/amniworkshop/merry-labelmaker
 
 ## Privacy rules
 
@@ -71,3 +71,8 @@ Do not commit `packaging/store_identity.json`, `.pfx` files, `build/`, or `dist/
 - Add or update tests when behavior changes.
 - Keep the beginner path obvious: sample list, label number from the box, print at 100%.
 - Do not commit unless asked. Do not push unless asked.
+- The default branch is `main`. Never use `master`.
+- Do not push straight to `main`. Open a pull request from a branch.
+- `main` requires a pull request, one approving review, resolved conversations, and passing `pytest` and `package` checks.
+- GitHub does not let anyone approve their own pull request. A second collaborator has to review.
+
