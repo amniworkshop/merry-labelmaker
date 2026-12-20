@@ -6,7 +6,7 @@ Website: [https://amniworkshop.github.io/merry-labelmaker/](https://amniworkshop
 
 **Use it in your browser:** [amniworkshop.github.io/merry-labelmaker/app/](https://amniworkshop.github.io/merry-labelmaker/app/)
 
-Nothing to install. It works on a PC, Mac, Chromebook, or iPad. Your address list is read and turned into a PDF inside your browser and is never uploaded anywhere. After the first visit it works offline, and Chrome or Edge can install it like an app.
+Nothing to install. It works on a PC, Mac, Chromebook, or iPad. Your address list is read and turned into a PDF inside your browser and is never uploaded anywhere. After the first visit it works offline. In Chrome or Edge, **📌 Add app icon** puts an icon on the computer that opens the page in its own window; remove it from that window's ⋯ menu → Uninstall.
 
 ## For people who just want to print labels
 

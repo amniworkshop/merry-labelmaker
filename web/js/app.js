@@ -689,7 +689,7 @@ function setupInstall() {
     await prompt.userChoice.catch(() => {});
     prompt = null; btn.hidden = true;
   };
-  addEventListener("appinstalled", () => { btn.hidden = true; toast("🎄 Merry Labelmaker is on this device now. It works offline too!"); });
+  addEventListener("appinstalled", () => { btn.hidden = true; toast("🎄 Added! The icon opens this page in its own window, even offline. To remove it, open it, click ⋯ at the top, then Uninstall.", false, 9000); });
 }
 
 // ------------------------------------------------------------------------ fun stuff
