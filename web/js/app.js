@@ -210,7 +210,7 @@ function forgetList() {
   $("#forgetBtn").hidden = true;
   $(".template").hidden = false;
   renderCounts();
-  toast("🧹 Forgot your list and picks on this browser.");
+  toast("🧹 List removed from this browser. Your own file or sheet is untouched.");
 }
 
 function onData(data) {

@@ -45,15 +45,15 @@
         <input id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off">
         <button id="fetchBtn" class="btn red">Fetch</button>
       </div>
-      <div class="hint" id="sourceInfo">No list loaded yet.</div>
+      <div class="loaded"><div class="hint" id="sourceInfo">No list loaded yet.</div>
+        <button class="link" id="forgetBtn" type="button" title="Take this list off the page and erase the saved copy in this browser. Your own file or Google Sheet is not touched." hidden>✕ Remove list</button></div>
       <div class="drop" id="drop">…or drop a <b>.csv</b> / <b>.xlsx</b> here, or <a href="#" id="browse">browse</a>
         <input type="file" id="fileInput" accept=".csv,.xlsx,.xlsm" hidden>
       </div>
       <button class="btn" id="sampleBtn" type="button">Try a sample list (fake names)</button>
       <div class="hint template">No list yet? <a href="samples/address_template.csv" download="Christmas card list.csv">Download a starter template</a>.
         Fill it in with Excel, Numbers, or Google Sheets (File → Import), then drop it back here.</div>
-      <div class="privacy">🔒 <span>Your list stays in this browser. Nothing is uploaded.</span>
-        <button class="link" id="forgetBtn" type="button" title="Remove the list and your picks from this browser" hidden>Forget it</button></div>
+      <div class="privacy">🔒 <span>Your list stays in this browser. Nothing is uploaded. It's kept here so it's ready next time; use <b>Remove list</b> to erase it.</span></div>
     </div>
 
     <div class="card filters" id="filters">

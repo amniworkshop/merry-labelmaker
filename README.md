@@ -35,7 +35,7 @@ The original Windows desktop app is still in this repo (`app/`, `static/`, `pack
 
 ## Privacy
 
-**Browser app:** there is no server. The page is static files on GitHub Pages; the list, your picks, and settings live in your browser's local storage on your device, and **Forget it** clears the list. The only outside request the app makes is to Google, for a sheet link you paste. The PDF is built in the page and saved to your Downloads folder.
+**Browser app:** there is no server. The page is static files on GitHub Pages; the list, your picks, and settings live in your browser's local storage on your device, and **Remove list** erases the list. The only outside request the app makes is to Google, for a sheet link you paste. The PDF is built in the page and saved to your Downloads folder.
 
 **Windows app:** the server binds to `127.0.0.1` only. PDFs are saved to `output/`, and settings and the cached sheet are stored in `data/`. Those folders are gitignored so a clone of this repo never includes anyone's mailing list. `data/` can contain:
 
