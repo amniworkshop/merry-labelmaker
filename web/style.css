@@ -64,6 +64,7 @@ h1 { font-family: "Xmas", cursive; font-size: 36px; margin: 0; line-height: 1; l
 .header-tools { display: flex; gap: 6px; }
 .ghost { border: 0; background: rgba(255, 255, 255, .08); color: inherit; border-radius: 10px; padding: 6px 10px; }
 .ghost:hover { background: rgba(255, 255, 255, .18); }
+a.ghost { text-decoration: none; font-size: 13px; display: inline-flex; align-items: center; }
 .ghost.off { opacity: .35; }
 
 /* ------------------------------------------------------------------ layout */
